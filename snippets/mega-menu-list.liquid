@@ -182,39 +182,7 @@
     %}
     {% if is_col2_link or is_col3_link %}{% continue %}{% endif %}
     {%- if is_familles -%}
-      <li class="rdc-fam">
-        <div class="rdc-fam__head">
-          <a class="rdc-fam__title" href="{{ link.url }}">{{ link.title }}</a>
-          {%- if link.links != blank -%}<a class="rdc-fam__all" href="{{ link.url }}">Tout voir →</a>{%- endif -%}
-        </div>
-        <div class="rdc-fam__tiles">
-          {%- if link.links != blank -%}
-            {%- for coupe in link.links -%}
-              <a class="rdc-fam__tile" href="{{ coupe.url }}">
-                <span class="rdc-fam__box">
-                  {%- if coupe.object.image -%}{{ coupe.object.image | image_url: width: 300 | image_tag: loading: 'lazy', alt: '' }}{%- endif -%}
-                </span>
-                <span class="rdc-fam__name">{{ coupe.title }}</span>
-              </a>
-            {%- endfor -%}
-          {%- else -%}
-            {%- comment -%} Famille sans coupe (le Polo) : un seul carreau, la photo du produit. {%- endcomment -%}
-            {%- assign new_check = '||' | append: link.title | append: '||' -%}
-            <a class="rdc-fam__tile" href="{{ link.url }}">
-              <span class="rdc-fam__box rdc-fam__box--photo">
-                {%- render 'link-featured-image', link: link, sizes: '112px' -%}
-                {%- if new_list contains new_check -%}<span class="rdc-menu-new">Nouveau</span>{%- endif -%}
-              </span>
-              {%- if link.type == 'product_link' -%}
-                <span class="rdc-menu-price">
-                  {{- link.object.price | money -}}
-                  {%- if link.object.compare_at_price > link.object.price -%}<s>{{ link.object.compare_at_price | money }}</s>{%- endif -%}
-                </span>
-              {%- endif -%}
-            </a>
-          {%- endif -%}
-        </div>
-      </li>
+      {%- render 'rdc_menu-famille', link: link, new_list: new_list -%}
       {%- continue -%}
     {%- endif -%}
     {% liquid
@@ -1332,8 +1300,8 @@
   .rdc-menu-familles {
     display: flex !important;
     flex-wrap: wrap;
-    /* centre : avec trois familles, `space-between` ouvrait des trous de 200 px */
-    justify-content: center;
+    /* a gauche (Uriel, 10/12) : `space-between` ouvrait des trous de 200 px avec trois familles */
+    justify-content: flex-start;
     gap: 0;
   }
 

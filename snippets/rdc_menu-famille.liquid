@@ -1,0 +1,70 @@
+{%- doc -%}
+  Une famille du menu Boutique : son titre, « Tout voir », puis un carreau par
+  coupe avec l'icone dessinee de sa collection. Une famille sans coupe (le
+  Polo) devient un seul carreau photo, avec badge « Nouveau » et prix.
+  Partage par le mega-menu (ordinateur) et le tiroir (mobile).
+
+  @param {object} link - Le lien de la famille.
+  @param {string} [new_list] - Titres a badge « Nouveau », au format ||titre||.
+{%- enddoc -%}
+<li class="rdc-fam">
+  <div class="rdc-fam__head">
+    <a class="rdc-fam__title" href="{{ link.url }}">{{ link.title }}</a>
+    {%- if link.links != blank -%}<a class="rdc-fam__all" href="{{ link.url }}">Tout voir →</a>{%- endif -%}
+  </div>
+  <div class="rdc-fam__tiles">
+    {%- if link.links != blank -%}
+      {%- for coupe in link.links -%}
+        <a class="rdc-fam__tile" href="{{ coupe.url }}">
+          <span class="rdc-fam__box">
+            {%- if coupe.object.image -%}{{ coupe.object.image | image_url: width: 300 | image_tag: loading: 'lazy', alt: '' }}{%- endif -%}
+          </span>
+          <span class="rdc-fam__name">{{ coupe.title }}</span>
+        </a>
+      {%- endfor -%}
+    {%- else -%}
+      {%- comment -%} Famille sans coupe (le Polo) : un seul carreau, la photo du produit. {%- endcomment -%}
+      {%- assign new_check = '||' | append: link.title | append: '||' -%}
+      <a class="rdc-fam__tile" href="{{ link.url }}">
+        <span class="rdc-fam__box rdc-fam__box--photo">
+          {%- render 'link-featured-image', link: link, sizes: '112px' -%}
+          {%- if new_list contains new_check -%}<span class="rdc-menu-new">Nouveau</span>{%- endif -%}
+        </span>
+        {%- if link.type == 'product_link' -%}
+          <span class="rdc-menu-price">
+            {{- link.object.price | money -}}
+            {%- if link.object.compare_at_price > link.object.price -%}<s>{{ link.object.compare_at_price | money }}</s>{%- endif -%}
+          </span>
+        {%- endif -%}
+      </a>
+    {%- endif -%}
+  </div>
+</li>
+
+{% stylesheet %}
+  /* Le tiroir mobile : les familles s'empilent, trois carreaux par ligne.
+   * Le reste du style (carreaux, badge, prix, pied) vit dans mega-menu-list. */
+  .rdc-menu-familles--drawer {
+    display: block !important;
+    padding: 4px 20px 0;
+  }
+
+  .rdc-menu-familles--drawer .rdc-fam {
+    padding: 16px 0 4px;
+    border-left: 0;
+  }
+
+  .rdc-menu-familles--drawer .rdc-fam__title { font-size: 1.35rem; }
+
+  .rdc-menu-familles--drawer .rdc-fam__tiles {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .rdc-menu-familles--drawer .rdc-fam__tile { width: calc((100% - 20px) / 3); }
+
+  .rdc-menu-familles--drawer .rdc-menu-foot {
+    margin-top: 18px;
+    padding-bottom: 18px;
+  }
+{% endstylesheet %}
