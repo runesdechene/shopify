@@ -557,11 +557,17 @@
                             s'affiche en carreaux, via le meme snippet rdc_menu-famille.
                           endcomment
                           assign drawer_familles = false
+                          assign drawer_images = false
                           assign image_menu_lines = block_settings.image_menus | newline_to_br | split: '<br />'
                           for ligne in image_menu_lines
                             assign ligne_propre = ligne | strip
-                            if ligne_propre != '' and ligne_propre == link.title and link.levels == 2
-                              assign drawer_familles = true
+                            if ligne_propre != '' and ligne_propre == link.title
+                              if link.levels == 2
+                                assign drawer_familles = true
+                              else
+                                # Les Fragments : grandes cartes, comme sur ordinateur
+                                assign drawer_images = true
+                              endif
                             endif
                           endfor
                           assign new_list = ''
@@ -573,7 +579,9 @@
                             endif
                           endfor
                         -%}
-                        {%- if drawer_familles -%}
+                        {%- if drawer_images -%}
+                          {%- render 'rdc_menu-images-mobile', parent_link: link, col2_list: col2_list, icon_map: icon_map -%}
+                        {%- elsif drawer_familles -%}
                           <ul class="rdc-menu-familles rdc-menu-familles--drawer list-unstyled" role="list">
                             {%- for childlink in link.links -%}
                               {%- render 'rdc_menu-famille', link: childlink, new_list: new_list -%}
