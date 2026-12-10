@@ -99,21 +99,26 @@
 >
 
 {%- if page_image -%}
+  {%- comment -%}
+    Les mockups WebP sortent du CDN en PNG de 600 Ko et plus : WhatsApp n'affiche plus d'apercu au-dela de ~300 Ko
+    (10/12/2026). A 500 px de large, ~210 Ko au pire ; le CDN refuse de les convertir en JPEG.
+  {%- endcomment -%}
+  {%- assign og_largeur = page_image.width | at_most: 500 -%}
   <meta
     property="og:image"
-    content="http:{{ page_image | image_url }}"
+    content="http:{{ page_image | image_url: width: og_largeur }}"
   >
   <meta
     property="og:image:secure_url"
-    content="https:{{ page_image | image_url }}"
+    content="https:{{ page_image | image_url: width: og_largeur }}"
   >
   <meta
     property="og:image:width"
-    content="{{ page_image.width }}"
+    content="{{ og_largeur }}"
   >
   <meta
     property="og:image:height"
-    content="{{ page_image.height }}"
+    content="{{ page_image.height | times: og_largeur | divided_by: page_image.width }}"
   >
 {%- endif -%}
 
