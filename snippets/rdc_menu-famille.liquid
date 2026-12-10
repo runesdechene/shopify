@@ -1,5 +1,5 @@
 {%- doc -%}
-  Une famille du menu Boutique : son titre, « Tout voir », puis un carreau par
+  Une famille du menu Boutique : son titre (cliquable), puis un carreau par
   coupe avec l'icone dessinee de sa collection. Une famille sans coupe (le
   Polo) devient un seul carreau photo, avec badge « Nouveau » et prix.
   Partage par le mega-menu (ordinateur) et le tiroir (mobile).
@@ -10,7 +10,6 @@
 <li class="rdc-fam">
   <div class="rdc-fam__head">
     <a class="rdc-fam__title" href="{{ link.url }}">{{ link.title }}</a>
-    {%- if link.links != blank -%}<a class="rdc-fam__all" href="{{ link.url }}">Tout voir →</a>{%- endif -%}
   </div>
   <div class="rdc-fam__tiles">
     {%- if link.links != blank -%}
