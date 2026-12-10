@@ -1303,6 +1303,7 @@
     /* a gauche (Uriel, 10/12) : `space-between` ouvrait des trous de 200 px avec trois familles */
     justify-content: flex-start;
     gap: 0;
+    padding-top: 28px;
   }
 
   .rdc-fam {
@@ -1357,10 +1358,9 @@
     place-items: center;
     aspect-ratio: 1;
     overflow: hidden;
-    border: 1px solid rgba(64, 52, 52, .13);
     border-radius: 6px;
     background: #ebe3d2;
-    transition: border-color .25s ease, background-color .25s ease;
+    transition: background-color .25s ease;
   }
 
   .rdc-fam__box img {
@@ -1372,7 +1372,7 @@
 
   .rdc-fam__box--photo img { width: 100%; height: 100%; object-fit: cover; }
 
-  .rdc-fam__tile:hover .rdc-fam__box { border-color: var(--color-primary); background: #e7dcca; }
+  .rdc-fam__tile:hover .rdc-fam__box { background: #e2d5c0; }
   .rdc-fam__tile:hover .rdc-fam__box img { transform: scale(1.06); }
 
   @media (hover: none) {
