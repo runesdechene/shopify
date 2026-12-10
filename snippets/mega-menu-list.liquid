@@ -66,6 +66,36 @@
     endfor
   endif
 
+  # Badge « Nouveau », pose sur l'image des grandes cartes
+  assign new_list = ''
+  if new_links != blank
+    assign new_lines = new_links | newline_to_br | split: '<br />'
+    for line in new_lines
+      assign clean_line = line | strip
+      if clean_line != ''
+        assign new_list = new_list | append: '||' | append: clean_line | append: '||'
+      endif
+    endfor
+  endif
+
+  comment
+    Mode FAMILLES : un menu en grandes images dont au moins une carte a des
+    sous-liens (Boutique : T-shirts > Classique, Oversized…). Les sous-liens y
+    deviennent des pastilles, le compte de Fragments disparait (une famille en
+    compte des dizaines, au-dela des 50 produits que Liquid parcourt) et un pied
+    « Tout voir » renvoie vers le lien parent. Les Fragments, sans sous-liens,
+    ne changent pas.
+  endcomment
+  assign is_familles = false
+  if menu_content_type == 'collection_images'
+    for l in parent_link.links
+      if l.links != blank
+        assign is_familles = true
+        break
+      endif
+    endfor
+  endif
+
   # Parse column 3 links
   assign col3_list = ''
   assign has_column3 = false
@@ -130,7 +160,7 @@
 %}
 <ul
   data-menu-list-id="{{ id }}"
-  class="mega-menu__list list-unstyled{% if has_column2 or has_column3 %} mega-menu__list--has-columns{% endif %}{% if menu_content_type == 'collection_images' %} rdc-menu-images{% endif %}"
+  class="mega-menu__list list-unstyled{% if has_column2 or has_column3 %} mega-menu__list--has-columns{% endif %}{% if menu_content_type == 'collection_images' %} rdc-menu-images{% endif %}{% if is_familles %} rdc-menu-familles{% endif %}"
   style="--menu-image-border-radius: {{ image_border_radius }}px;"
 >
   {% for link in parent_link.links %}
@@ -219,6 +249,8 @@
           {%- endcomment -%}
           <span class="rdc-menu-shot">
             {% render 'link-featured-image', link: link, class: 'mega-menu__link-image', sizes: collection_image_sizes %}
+            {%- assign new_check = '||' | append: link.title | append: '||' -%}
+            {%- if new_list contains new_check -%}<span class="rdc-menu-new">Nouveau</span>{%- endif -%}
           </span>
         {% endif %}
         
@@ -355,7 +387,9 @@
               valeur a la main.
             endcomment
             assign nbf = link.object.metafields.custom.nb_fragments.value | default: link.object.metafields.custom.nb_fragments
-            if nbf == blank
+            if is_familles
+              assign nbf = blank
+            elsif nbf == blank
               assign vus_frag = '|'
               assign nb_calc = 0
               for prod in link.object.products
@@ -384,6 +418,12 @@
               {{ nbf }} {% if nbf == 1 %}Fragment{% else %}Fragments{% endif %}
             </span>
           {%- endif -%}
+        {%- endif -%}
+        {%- if menu_content_type == 'collection_images' and link.type == 'product_link' -%}
+          <span class="rdc-menu-price">
+            {{- link.object.price | money -}}
+            {%- if link.object.compare_at_price > link.object.price -%}<s>{{ link.object.compare_at_price | money }}</s>{%- endif -%}
+          </span>
         {%- endif -%}
       </a>
       {% if link.links != blank %}
@@ -675,6 +715,11 @@
       {% endfor %}
     </li>
   {% endif %}
+  {%- if is_familles -%}
+    <li class="rdc-menu-foot">
+      <a href="{{ parent_link.url }}">Tout voir la boutique →</a>
+    </li>
+  {%- endif -%}
 </ul>
 
 {% liquid
@@ -1207,6 +1252,94 @@
     text-transform: uppercase;
     opacity: .55;
     margin-top: 4px;
+  }
+
+
+  /* ---------------------------------------------------------------------------
+   * MODE FAMILLES (Boutique) — voir `is_familles` en tete de fichier.
+   * ------------------------------------------------------------------------- */
+  /* Le badge se place sur le LIEN, pas sur le cadre de l'image : `.rdc-menu-shot`
+   * ne supporte rien de plus que ce qu'il a (voir ses commentaires). */
+  .rdc-menu-images .mega-menu__link:has(.rdc-menu-new) { position: relative; }
+
+  .rdc-menu-new {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 1;
+    line-height: 1;
+    padding: 5px 9px;
+    border-radius: 99px;
+    background: var(--color-primary);
+    color: #fff;
+    font-family: var(--font-body--family);
+    font-size: .62rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+
+  .rdc-menu-price {
+    display: block;
+    margin-top: 6px;
+    font-family: var(--font-body--family);
+    font-size: .85rem;
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+
+  .rdc-menu-price s {
+    margin-left: 6px;
+    font-weight: 400;
+    opacity: .6;
+  }
+
+  /* Les coupes en pastilles sous chaque famille. */
+  .rdc-menu-familles .mega-menu__column > div > ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .rdc-menu-familles .mega-menu__column > div > ul .mega-menu__link {
+    padding: 5px 12px;
+    border-radius: 99px;
+    background: var(--color-variant-background);
+    color: var(--color-variant-text);
+    font-size: .8rem;
+    transition: background-color .2s ease, color .2s ease;
+  }
+
+  .rdc-menu-familles .mega-menu__column > div > ul .mega-menu__link:hover {
+    background: var(--color-primary);
+    color: #fff;
+  }
+
+  .rdc-menu-familles .mega-menu__column > div > ul .mega-menu__link-icon { display: none; }
+
+  .rdc-menu-foot {
+    grid-column: 1 / -1;
+    padding-top: 18px;
+    border-top: 1px solid rgba(64, 52, 52, .13);
+  }
+
+  .rdc-menu-foot a {
+    display: inline-block;
+    padding: 9px 18px;
+    border: 1px solid var(--color-primary-button-border);
+    border-radius: 20px;
+    color: var(--color-primary-button-text);
+    font-family: var(--font-body--family);
+    font-size: .85rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color .2s ease, color .2s ease;
+  }
+
+  .rdc-menu-foot a:hover {
+    background: var(--color-primary-button-hover-background);
+    color: var(--color-primary-button-hover-text);
   }
 
 {% endstylesheet %}
