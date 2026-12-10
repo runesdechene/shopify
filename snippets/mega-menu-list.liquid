@@ -80,10 +80,9 @@
 
   comment
     Mode FAMILLES : un menu en grandes images dont au moins une carte a des
-    sous-liens (Boutique : T-shirts > Classique, Oversized…). Les sous-liens y
-    deviennent des pastilles, le compte de Fragments disparait (une famille en
-    compte des dizaines, au-dela des 50 produits que Liquid parcourt) et un pied
-    « Tout voir » renvoie vers le lien parent. Les Fragments, sans sous-liens,
+    sous-liens (Boutique : T-shirts > T-shirts, Oversized…). Chaque famille
+    devient une colonne de carreaux, un par coupe, avec l'icone dessinee de sa
+    collection ; un pied « Tout voir » renvoie vers le lien parent. Les Fragments, sans sous-liens,
     ne changent pas.
   endcomment
   assign is_familles = false
@@ -182,6 +181,42 @@
       endif
     %}
     {% if is_col2_link or is_col3_link %}{% continue %}{% endif %}
+    {%- if is_familles -%}
+      <li class="rdc-fam">
+        <div class="rdc-fam__head">
+          <a class="rdc-fam__title" href="{{ link.url }}">{{ link.title }}</a>
+          {%- if link.links != blank -%}<a class="rdc-fam__all" href="{{ link.url }}">Tout voir →</a>{%- endif -%}
+        </div>
+        <div class="rdc-fam__tiles">
+          {%- if link.links != blank -%}
+            {%- for coupe in link.links -%}
+              <a class="rdc-fam__tile" href="{{ coupe.url }}">
+                <span class="rdc-fam__box">
+                  {%- if coupe.object.image -%}{{ coupe.object.image | image_url: width: 300 | image_tag: loading: 'lazy', alt: '' }}{%- endif -%}
+                </span>
+                <span class="rdc-fam__name">{{ coupe.title }}</span>
+              </a>
+            {%- endfor -%}
+          {%- else -%}
+            {%- comment -%} Famille sans coupe (le Polo) : un seul carreau, la photo du produit. {%- endcomment -%}
+            {%- assign new_check = '||' | append: link.title | append: '||' -%}
+            <a class="rdc-fam__tile" href="{{ link.url }}">
+              <span class="rdc-fam__box rdc-fam__box--photo">
+                {%- render 'link-featured-image', link: link, sizes: '112px' -%}
+                {%- if new_list contains new_check -%}<span class="rdc-menu-new">Nouveau</span>{%- endif -%}
+              </span>
+              {%- if link.type == 'product_link' -%}
+                <span class="rdc-menu-price">
+                  {{- link.object.price | money -}}
+                  {%- if link.object.compare_at_price > link.object.price -%}<s>{{ link.object.compare_at_price | money }}</s>{%- endif -%}
+                </span>
+              {%- endif -%}
+            </a>
+          {%- endif -%}
+        </div>
+      </li>
+      {%- continue -%}
+    {%- endif -%}
     {% liquid
       # Decide whether to open a column span, and how many columns of the grid to span
       if forloop.first or open_column_span == false
@@ -387,9 +422,7 @@
               valeur a la main.
             endcomment
             assign nbf = link.object.metafields.custom.nb_fragments.value | default: link.object.metafields.custom.nb_fragments
-            if is_familles
-              assign nbf = blank
-            elsif nbf == blank
+            if nbf == blank
               assign vus_frag = '|'
               assign nb_calc = 0
               for prod in link.object.products
@@ -717,7 +750,7 @@
   {% endif %}
   {%- if is_familles -%}
     <li class="rdc-menu-foot">
-      <a href="{{ parent_link.url }}">Tout voir la boutique →</a>
+      <a href="{{ parent_link.url }}">Tout voir la boutique <span>→</span></a>
     </li>
   {%- endif -%}
 </ul>
@@ -1294,52 +1327,117 @@
     opacity: .6;
   }
 
-  /* Les coupes en pastilles sous chaque famille. */
-  .rdc-menu-familles .mega-menu__column > div > ul {
-    display: flex;
+  /* v2 (10/12/2026) : une colonne par famille, un carreau par coupe avec son
+   * icone dessinee (l'image de la collection de la coupe). Pas de grande photo. */
+  .rdc-menu-familles {
+    display: flex !important;
     flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 10px;
+    justify-content: space-between;
+    gap: 0;
   }
 
-  .rdc-menu-familles .mega-menu__column > div > ul .mega-menu__link {
-    padding: 5px 12px;
-    border-radius: 99px;
-    background: var(--color-variant-background);
-    color: var(--color-variant-text);
-    font-size: .8rem;
-    transition: background-color .2s ease, color .2s ease;
+  .rdc-fam {
+    flex: 0 0 auto;
+    padding: 0 28px;
+    border-left: 1px solid rgba(64, 52, 52, .13);
   }
 
-  .rdc-menu-familles .mega-menu__column > div > ul .mega-menu__link:hover {
-    background: var(--color-primary);
-    color: #fff;
+  .rdc-fam:first-child { padding-left: 0; border-left: 0; }
+  .rdc-fam:nth-last-child(2) { padding-right: 0; }
+
+  .rdc-fam__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 14px;
   }
 
-  .rdc-menu-familles .mega-menu__column > div > ul .mega-menu__link-icon { display: none; }
+  .rdc-fam__title {
+    font-family: var(--font-heading--family, sans-serif);
+    font-size: 1.5rem;
+    line-height: 1;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--color-foreground-heading, inherit);
+    text-decoration: none;
+  }
+
+  .rdc-fam__all {
+    font-family: var(--font-body--family);
+    font-size: .75rem;
+    opacity: .75;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .rdc-fam__all:hover { opacity: 1; color: var(--color-primary); }
+
+  .rdc-fam__tiles { display: flex; gap: 12px; }
+
+  .rdc-fam__tile {
+    width: 112px;
+    text-decoration: none;
+    color: inherit;
+    text-align: center;
+  }
+
+  .rdc-fam__box {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border: 1px solid rgba(64, 52, 52, .13);
+    border-radius: 6px;
+    background: #ebe3d2;
+    transition: border-color .25s ease, background-color .25s ease;
+  }
+
+  .rdc-fam__box img {
+    width: 74%;
+    height: 74%;
+    object-fit: contain;
+    transition: transform .4s ease;
+  }
+
+  .rdc-fam__box--photo img { width: 100%; height: 100%; object-fit: cover; }
+
+  .rdc-fam__tile:hover .rdc-fam__box { border-color: var(--color-primary); background: #e7dcca; }
+  .rdc-fam__tile:hover .rdc-fam__box img { transform: scale(1.06); }
+
+  @media (hover: none) {
+    .rdc-fam__tile:hover .rdc-fam__box img { transform: none; }
+  }
+
+  .rdc-fam__name {
+    display: block;
+    margin-top: 8px;
+    font-family: var(--font-accent--family, var(--font-body--family));
+    font-size: .875rem;
+    line-height: 1.2;
+  }
+
+  .rdc-fam .rdc-menu-price { text-align: center; }
+  .rdc-fam .rdc-menu-new { top: 7px; left: 7px; }
 
   .rdc-menu-foot {
-    grid-column: 1 / -1;
-    padding-top: 18px;
+    flex: 0 0 100%;
+    margin-top: 26px;
+    padding-top: 14px;
     border-top: 1px solid rgba(64, 52, 52, .13);
+    text-align: center;
   }
 
   .rdc-menu-foot a {
-    display: inline-block;
-    padding: 9px 18px;
-    border: 1px solid var(--color-primary-button-border);
-    border-radius: 20px;
-    color: var(--color-primary-button-text);
     font-family: var(--font-body--family);
-    font-size: .85rem;
+    font-size: .875rem;
     font-weight: 600;
+    color: inherit;
     text-decoration: none;
-    transition: background-color .2s ease, color .2s ease;
   }
 
-  .rdc-menu-foot a:hover {
-    background: var(--color-primary-button-hover-background);
-    color: var(--color-primary-button-hover-text);
-  }
+  .rdc-menu-foot a span { color: var(--color-primary); }
+  .rdc-menu-foot a:hover { color: var(--color-primary); }
 
 {% endstylesheet %}
