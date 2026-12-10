@@ -21,7 +21,10 @@
    * familles ; au-dela (ecran etroit ou famille de plus), les carreaux retrecissent (mega-menu-list). */
   .rdc-menu-all {
     display: flex;
-    align-items: flex-end; /* en bas a droite (Uriel, 10/12) */
+    /* Sans titre, il s'aligne sur le haut des CARREAUX (Uriel, 10/12) : on
+     * le decale de la hauteur d'un titre de famille (1.5rem + 14px de marge). */
+    align-items: flex-start;
+    padding-top: calc(1.5rem + 14px);
     flex: 0 1 240px;
     min-width: 170px;
     margin-left: auto;
@@ -32,8 +35,11 @@
   .rdc-menu-all__card {
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    padding: 20px 22px;
+    justify-content: center;
+    gap: 6px;
+    box-sizing: border-box;
+    min-height: 112px; /* la hauteur d'un carreau : haut et bas alignes */
+    padding: 10px 20px;
     border-radius: 6px;
     background: #ebe3d2;
     color: inherit;
@@ -59,8 +65,8 @@
 
   .rdc-menu-all__btn {
     align-self: flex-start;
-    margin-top: 6px;
-    padding: 7px 14px;
+    margin-top: 2px;
+    padding: 6px 14px;
     border-radius: 20px;
     background: var(--color-primary);
     color: #fff;
