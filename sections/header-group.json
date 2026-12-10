@@ -16,9 +16,8 @@
       "blocks": {
         "announcement_UqPGCE": {
           "type": "_announcement",
-          "disabled": true,
           "settings": {
-            "text": "",
+            "text": "🎁 Livraison de Noël garantie avant le 12 décembre, au delà on fera notre possible 🎄",
             "link": "",
             "font": "var(--font-body--family)",
             "font_size": "1rem",

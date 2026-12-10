@@ -12,6 +12,12 @@
     "rdc_hero_mTtVLE": {
       "type": "rdc_hero",
       "blocks": {
+        "slide_eJPtY8": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/DSC02760.jpg"
+          }
+        },
         "slide_37dEyh": {
           "type": "slide",
           "settings": {
@@ -21,6 +27,7 @@
         }
       },
       "block_order": [
+        "slide_eJPtY8",
         "slide_37dEyh"
       ],
       "name": "RDC — Hero diaporama",
@@ -132,41 +139,31 @@
           "type": "tuile",
           "settings": {
             "collection": "t-shirts-debardeurs",
-            "image": "shopify://shop_images/Tshirt_929d6fb6-d170-4e48-95a6-39b42f520d92.webp",
-            "label": "",
+            "image": "shopify://shop_images/Capture_d_ecran_2026-11-26_140159.png",
+            "label": "T-shirts classique & oversized",
             "badge_text": "100% BIO"
           }
         },
         "tuile_CxPjDn": {
           "type": "tuile",
           "settings": {
-            "collection": "debardeurs",
-            "image": "shopify://shop_images/Deb.webp",
-            "label": "",
-            "badge_text": "100% BIO"
-          }
-        },
-        "tuile_wazb4L": {
-          "type": "tuile",
-          "settings": {
             "collection": "vestes-sweatshirts",
-            "image": "shopify://shop_images/sweat_ddedc44d-4840-45bc-888f-d2d536b9668c.webp",
-            "label": "",
+            "image": "shopify://shop_images/Capture_d_ecran_2026-11-26_135755_f821367b-6bac-45bc-92a6-e6964ccf36dc.png",
+            "label": "Sweatshirts & Vestes",
             "badge_text": "100% BIO"
           }
         }
       },
       "block_order": [
         "tuile_8zpYGt",
-        "tuile_CxPjDn",
-        "tuile_wazb4L"
+        "tuile_CxPjDn"
       ],
       "name": "RDC — Tuiles collections",
       "settings": {
         "overline": "",
         "title": "",
         "full_width": true,
-        "columns": 3,
+        "columns": 2,
         "columns_mobile": 1,
         "tile_ratio": "portrait",
         "tile_height": 600,
@@ -751,6 +748,7 @@
         "lead": "Chaque Fragment est une histoire vraie. Vise ton vêtement avec l'appli Runes de Chêne : il est reconnu en une seconde, et son récit s'ouvre, à lire ou à écouter.",
         "cta_label": "Choisir mon Fragment",
         "cta_url": "shopify://collections/all",
+        "bonus": "Débloque ses anecdotes et ses énigmes",
         "photo": "shopify://shop_images/DSC01872.jpg",
         "scanner_label": "Scanner un Fragment",
         "fragment_name": "Hoplite",
@@ -760,8 +758,7 @@
         "color_scheme": "",
         "accent_color": "#a94842",
         "padding_top": 96,
-        "padding_bottom": 96,
-        "bonus": "Débloque ses anecdotes et ses énigmes"
+        "padding_bottom": 96
       }
     },
     "liste_icone_4QpiPW": {
@@ -971,8 +968,8 @@
         "saga_LFm9HF": {
           "type": "saga",
           "settings": {
-            "collection": "garde-d-acier",
-            "title_text": "LA GARDE D'ACIER",
+            "collection": "les-sagas-du-nord",
+            "title_text": "LES SAGAS DU NORD",
             "title_visible": false,
             "subtitle": "FIDÈLES À UNE SEULE PAROLE : LA LEUR",
             "link": "",
@@ -1109,7 +1106,7 @@
         "collection_list": [
           "lombre-et-lairain",
           "les-mysteres-celtes",
-          "garde-d-acier",
+          "les-sagas-du-nord",
           "le-pacte-sauvage"
         ],
         "layout_type": "grid",

@@ -105,8 +105,8 @@
         "saga_AiKfd8": {
           "type": "saga",
           "settings": {
-            "collection": "garde-d-acier",
-            "title_text": "LA GARDE D'ACIER",
+            "collection": "les-sagas-du-nord",
+            "title_text": "LES SAGAS DU NORD",
             "title_visible": false,
             "subtitle": "FIDÈLES À UNE SEULE PAROLE : LA LEUR",
             "link": "",

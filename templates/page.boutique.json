@@ -522,7 +522,7 @@
         "collection_list": [
           "lombre-et-lairain",
           "les-mysteres-celtes",
-          "garde-d-acier",
+          "les-sagas-du-nord",
           "le-pacte-sauvage"
         ],
         "layout_type": "grid",
@@ -973,7 +973,7 @@
       "name": "t:names.collections_bento",
       "settings": {
         "collection_list": [
-          "garde-d-acier",
+          "les-sagas-du-nord",
           "le-pacte-sauvage",
           "les-mysteres-celtes"
         ],
