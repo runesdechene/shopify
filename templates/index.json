@@ -2330,12 +2330,31 @@
         "condition_liquid": "",
         "condition_invert": false
       }
+    },
+    "rdc_lancement_polo": {
+      "type": "rdc_lancement",
+      "settings": {
+        "product": "runes-de-chene-polo",
+        "photo_bg": "#e9dfd0",
+        "overline": "Nouveau de fin d'année",
+        "title": "Le polo Runes de Chêne",
+        "text": "Coton bio piqué, la Rune de Chêne sur le cœur. Pour les jours où le t-shirt illustré ne passe pas, mais où l'on veut porter le symbole quand même.",
+        "price_note": "Prix de lancement jusqu'au 1er janvier",
+        "cta_label": "Découvrir le polo",
+        "accent_color": "#b4894f",
+        "color_scheme": "",
+        "padding_top": 72,
+        "padding_bottom": 72,
+        "decor_fetes": true,
+        "decor_color": "#c9b49a"
+      }
     }
   },
   "order": [
     "rdc_hero_mTtVLE",
     "rdc_triptyque_MWyQpm",
     "rdc_categories_PPbH9J",
+    "rdc_lancement_polo",
     "slideshow_hf3iVq",
     "rdc_hero_main",
     "rdc_section_newsletter_popup_NUGxwe",
