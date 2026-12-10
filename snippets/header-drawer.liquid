@@ -578,7 +578,7 @@
                             {%- for childlink in link.links -%}
                               {%- render 'rdc_menu-famille', link: childlink, new_list: new_list -%}
                             {%- endfor -%}
-                            <li class="rdc-menu-foot"><a href="{{ link.url }}">Tout voir la boutique <span>→</span></a></li>
+                            {%- render 'rdc_menu-boutique', link: link -%}
                           </ul>
                         {%- else -%}
                         <ul

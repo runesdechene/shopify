@@ -1,0 +1,80 @@
+{%- doc -%}
+  Le bloc « Toute la boutique » au bout du menu en familles (choix C d'Uriel,
+  10/12/2026) : une carte creme, le nombre de pieces et un bouton bordeaux.
+  Partage par le mega-menu (ordinateur) et le tiroir (mobile).
+
+  @param {object} link - Le lien parent du menu (Boutique).
+{%- enddoc -%}
+<li class="rdc-menu-all">
+  <a class="rdc-menu-all__card" href="{{ link.url }}">
+    <span class="rdc-menu-all__title">Toute la boutique</span>
+    {%- if link.type == 'collection_link' and link.object.products_count > 0 -%}
+      <span class="rdc-menu-all__sub">{{ link.object.products_count }} pièces, tous les Fragments</span>
+    {%- endif -%}
+    <span class="rdc-menu-all__btn">Voir tout →</span>
+  </a>
+</li>
+
+{% stylesheet %}
+  /* Au bout du rang, pousse a droite, separe par le meme filet que les familles. */
+  /* shortcut: le bloc retrecit jusqu'a 170 px pour rester sur la ligne des
+   * familles ; au-dela (ecran etroit ou famille de plus), les carreaux retrecissent (mega-menu-list). */
+  .rdc-menu-all {
+    display: flex;
+    align-items: center;
+    flex: 0 1 240px;
+    min-width: 170px;
+    margin-left: auto;
+    padding-left: 28px;
+    border-left: 1px solid rgba(64, 52, 52, .13);
+  }
+
+  .rdc-menu-all__card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px 22px;
+    border-radius: 6px;
+    background: #ebe3d2;
+    color: inherit;
+    text-decoration: none;
+    transition: background-color .25s ease;
+  }
+
+  .rdc-menu-all__card:hover { background: #e2d5c0; }
+
+  .rdc-menu-all__title {
+    font-family: var(--font-heading--family, sans-serif);
+    font-size: 1.5rem;
+    line-height: 1;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+
+  .rdc-menu-all__sub {
+    font-family: var(--font-body--family);
+    font-size: .8rem;
+    opacity: .8;
+  }
+
+  .rdc-menu-all__btn {
+    align-self: flex-start;
+    margin-top: 6px;
+    padding: 7px 14px;
+    border-radius: 20px;
+    background: var(--color-primary);
+    color: #fff;
+    font-family: var(--font-body--family);
+    font-size: .8rem;
+    font-weight: 600;
+  }
+
+  /* Tiroir mobile : la carte passe en bas, sur toute la largeur. */
+  .rdc-menu-familles--drawer .rdc-menu-all {
+    display: block;
+    min-width: 0;
+    margin: 18px 0 0;
+    padding: 0 0 18px;
+    border-left: 0;
+  }
+{% endstylesheet %}

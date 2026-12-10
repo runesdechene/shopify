@@ -717,9 +717,7 @@
     </li>
   {% endif %}
   {%- if is_familles -%}
-    <li class="rdc-menu-foot">
-      <a href="{{ parent_link.url }}">Tout voir la boutique <span>→</span></a>
-    </li>
+    {%- render 'rdc_menu-boutique', link: parent_link -%}
   {%- endif -%}
 </ul>
 
@@ -1297,9 +1295,11 @@
 
   /* v2 (10/12/2026) : une colonne par famille, un carreau par coupe avec son
    * icone dessinee (l'image de la collection de la coupe). Pas de grande photo. */
+  /* Sans retour a la ligne : le bloc « Toute la boutique » retrecit au lieu de
+   * passer dessous ; sous 1300 px les carreaux passent a 96 px pour tenir. */
   .rdc-menu-familles {
     display: flex !important;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     /* a gauche (Uriel, 10/12) : `space-between` ouvrait des trous de 200 px avec trois familles */
     justify-content: flex-start;
     gap: 0;
@@ -1379,26 +1379,13 @@
     line-height: 1.2;
   }
 
+  @media (max-width: 1299px) {
+    .rdc-fam { padding: 0 20px; }
+    .rdc-fam__tile { width: 96px; }
+  }
+
   .rdc-fam .rdc-menu-price { text-align: center; }
   .rdc-fam .rdc-menu-new { top: 7px; left: 7px; }
 
-  .rdc-menu-foot {
-    flex: 0 0 100%;
-    margin-top: 26px;
-    padding-top: 14px;
-    border-top: 1px solid rgba(64, 52, 52, .13);
-    text-align: center;
-  }
-
-  .rdc-menu-foot a {
-    font-family: var(--font-body--family);
-    font-size: .875rem;
-    font-weight: 600;
-    color: inherit;
-    text-decoration: none;
-  }
-
-  .rdc-menu-foot a span { color: var(--color-primary); }
-  .rdc-menu-foot a:hover { color: var(--color-primary); }
 
 {% endstylesheet %}
