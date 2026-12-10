@@ -7,7 +7,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "echo '{\"hookSpecificOutput\":{\"hookEventName\":\"SessionStart\",\"additionalContext\":\"Repo Shopify (thème Crépuscule). Lire CLAUDE.md de ce repo avant toute action — il porte les pièges Shopify déjà payés. Décisions boutique: Mon Cerveau/Projets/Runes de Chêne/Boutique.md. NE JAMAIS faire la MAJ du thème Heritage (écraserait toutes les modifs).\"}}'"
+            "command": "echo '{\"hookSpecificOutput\":{\"hookEventName\":\"SessionStart\",\"additionalContext\":\"Repo Shopify (thème Crépuscule). Lire CLAUDE.md de ce repo avant toute action — il porte les pièges Shopify déjà payés. Décisions boutique: vault, 1. LE MÉTIER/1. Runes de Chêne/_État.md. NE JAMAIS faire la MAJ du thème Heritage (écraserait toutes les modifs).\"}}'"
           }
         ]
       }

@@ -5,16 +5,16 @@
 
 ## Où chercher quoi — mis à jour le 25/09/2026
 
-⚠️ **Le vault Citadelle n'existe plus** et le symlink `~/citadelle` est supprimé. Tout a été
-fusionné dans **Mon Cerveau** : `\\EGIDE\Uriel Lahoussaye\🧠 Mon Cerveau\`.
+Le vault **Mon Cerveau** est la copie Obsidian Sync locale (`Desktop\MON CERVEAU (SYNC)`), jamais
+le chemin réseau `\\EGIDE\…`. Dossier de la marque : `1. LE MÉTIER/1. Runes de Chêne/`.
 
 | Question | Où regarder |
 |---|---|
 | Shopify, Liquid, extensions d'app | **Context7 MCP** — docs officielles à jour |
 | Sections et blocs de ce thème | Glob / Read direct — *Graphify n'indexe pas le Liquid* |
-| Décisions boutique, marchandisage, dettes connues | `Mon Cerveau\Projets\Runes de Chêne\Boutique.md` |
-| Ton, formats, doctrine de com | `…\Projets\Runes de Chêne\Communication.md` |
-| La marque, les Fragments, les mots interdits | `…\Projets\Runes de Chêne\Identité.md` |
+| Décisions boutique, marchandisage, dettes connues | `…\1. Runes de Chêne\_État.md` |
+| Ton, formats, doctrine de com | `…\1. Runes de Chêne\✨ Notre communication.md` |
+| La marque, les Fragments, les mots interdits | `…\1. Runes de Chêne\☀️ ADN.md` |
 | Le catalogue réel | `runesdechene.com/products.json` — **jamais une copie dans le vault** |
 | DB, RPC, hub, app | le monorepo voisin (voir plus bas), pas le vault |
 
@@ -61,12 +61,12 @@ shopify theme pull --theme=123456789
 | Projet | Rôle |
 |--------|------|
 | **Ce repo** | Thème Shopify Crépuscule |
-| **`app (Runes de Chêne)`** | Monorepo apps (explore-web + hub + supabase) |
+| **`App - Runes de Chêne`** | Monorepo apps (explore-web + hub + supabase) |
 | **Mon Cerveau** (Obsidian) | vault unique — décisions, état, identité de marque |
 
 ### Repos voisins — accès cross-repo (PAS de fusion)
 
-Décision 2026-06-14 : le thème et le monorepo app restent **deux repos séparés** (pipelines de déploiement, Graphify et CI distincts — fusionner coûterait plus que ça ne rapporte). Mais ils sont **voisins sur le disque** sous `DEVs/`. Dès qu'un sujet touche les deux, **lire aussi le monorepo voisin** (`../app (Runes de Chêne)/`) :
+Décision 2026-06-14 : le thème et le monorepo app restent **deux repos séparés** (pipelines de déploiement, Graphify et CI distincts — fusionner coûterait plus que ça ne rapporte). Mais ils sont **voisins sur le disque** sous `Devs/Runes de Chêne/`. Dès qu'un sujet touche les deux, **lire aussi le monorepo voisin** (`../App - Runes de Chêne/`) :
 
 - `docs/db/xo-discipline.md` — méthodo / discipline XO (la source de la méthodo)
 - `docs/db/gotchas.md`, `docs/db/migrations-workflow.md` — schéma DB, noms de colonnes, workflow migrations (ne jamais deviner un nom de colonne)
@@ -88,7 +88,7 @@ Décision 2026-06-14 : le thème et le monorepo app restent **deux repos sépar�
 - **⚠️ TOUJOURS `--path` sur `theme push` / `theme pull`.** Un `cd` dans le dossier **ne suffit pas** : sans `--path`, le CLI résout le projet ailleurs (l'autre thème Heritage de base, `~/CascadeProjects/RUNES DE CHENE (Shopify)`, qui ne contient **aucun** fichier `rdc_*`). Conséquence observée deux fois : le fichier visé par `--only` n'existe pas dans ce dossier fantôme → rien n'est envoyé, **et l'étape « Cleaning your remote theme » SUPPRIME le fichier en ligne**. Le CLI affiche quand même « pushed successfully ». Forme correcte :
 
   ```bash
-  PROJ="/c/Users/uriel/Desktop/DEVs/shopify (Runes de Chêne)"
+  PROJ="$(git rev-parse --show-toplevel)"
   shopify theme push --path "$PROJ" --theme=181425930507 \
     --only sections/mon-fichier.liquid --allow-live --nodelete
   ```
