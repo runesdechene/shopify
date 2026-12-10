@@ -1332,7 +1332,8 @@
   .rdc-menu-familles {
     display: flex !important;
     flex-wrap: wrap;
-    justify-content: space-between;
+    /* centre : avec trois familles, `space-between` ouvrait des trous de 200 px */
+    justify-content: center;
     gap: 0;
   }
 
