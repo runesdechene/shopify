@@ -2,7 +2,8 @@
   rdc_lancement.liquid — Bandeau de lancement d'un produit sur l'accueil (polo Le Téméraire, 10/12/2026).
 
   À gauche la photo du produit (sa première image, sauf si une autre est choisie), à droite le surtitre,
-  le titre, une phrase, le prix et le bouton vers la fiche. Le prix barré s'affiche seul tant que le produit
+  le titre, une phrase, le prix et le bouton vers la fiche (plus un second bouton si un deuxième produit est
+  choisi : polo femme, 11/12/2026). Le prix barré s'affiche seul tant que le produit
   a un prix avant remise : à la fin du lancement, rien à toucher ici. Sans produit choisi, rien ne s'affiche.
 {%- endcomment -%}
 
@@ -42,6 +43,9 @@
     font-family: var(--font-accent--family); font-weight: 700; font-size: .95rem; letter-spacing: .08em;
     text-transform: uppercase; padding: 16px 32px; border-radius: 999px; transition: background .2s, transform .2s; }
   #{{ uid }} .rdc-lance__cta:hover { background: var(--rdc-lance-accent); transform: translateY(-2px); }
+  #{{ uid }} .rdc-lance__ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+  #{{ uid }} .rdc-lance__cta--alt { background: transparent; color: #1f1a14; box-shadow: inset 0 0 0 1.5px #1f1a14; }
+  #{{ uid }} .rdc-lance__cta--alt:hover { background: var(--rdc-lance-accent); color: #fffaf2; box-shadow: none; }
 
 
   {%- comment -%}
@@ -123,7 +127,12 @@
         {%- endif -%}
       </div>
 
-      <a class="rdc-lance__cta" href="{{ p.url }}">{{ s.cta_label | default: 'Découvrir' }} →</a>
+      <div class="rdc-lance__ctas">
+        <a class="rdc-lance__cta" href="{{ p.url }}">{{ s.cta_label | default: 'Découvrir' }} →</a>
+        {%- if s.product_2 != blank -%}
+          <a class="rdc-lance__cta rdc-lance__cta--alt" href="{{ s.product_2.url }}">{{ s.cta_label_2 | default: s.product_2.title }} →</a>
+        {%- endif -%}
+      </div>
     </div>
   </div>
 </div>
@@ -145,6 +154,8 @@
     { "type": "textarea", "id": "text", "label": "Texte" },
     { "type": "text", "id": "price_note", "label": "Mention à côté du prix barré", "default": "Prix de lancement" },
     { "type": "text", "id": "cta_label", "label": "Bouton", "default": "Découvrir" },
+    { "type": "product", "id": "product_2", "label": "Deuxième produit", "info": "Facultatif : un second bouton vers lui (ex. la version femme)." },
+    { "type": "text", "id": "cta_label_2", "label": "Bouton du deuxième produit", "info": "Par défaut, le titre du deuxième produit." },
     { "type": "checkbox", "id": "decor_fetes", "label": "Décor de fin d'année (boules, sapins, houx, flocons)", "default": false },
     { "type": "color", "id": "decor_color", "label": "Couleur du décor", "default": "#c9b49a" },
     { "type": "color", "id": "accent_color", "label": "Couleur d'accent", "default": "#b4894f" },

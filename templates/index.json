@@ -179,9 +179,29 @@
         "price_color": "#ffffff",
         "text_align": "center",
         "padding_top": 2,
-        "padding_bottom": 72,
+        "padding_bottom": 0,
         "color_scheme": "",
         "accent_color": "#b4894f"
+      }
+    },
+    "rdc_lancement_polo": {
+      "type": "rdc_lancement",
+      "settings": {
+        "product": "runes-de-chene-polo",
+        "photo_bg": "#e9dfd0",
+        "overline": "Nouveauté de fin d'année",
+        "title": "Le Téméraire\n& La Téméraire",
+        "text": "Coton bio brossé et maillé, la Rune de Chêne sur le cœur. Pour les jours où le t-shirt illustré ne passe pas, mais où l'on veut porter le symbole quand même.",
+        "price_note": "Prix de lancement jusqu'au 1er janvier",
+        "cta_label": "Polo homme",
+        "decor_fetes": true,
+        "decor_color": "#c9b49a",
+        "accent_color": "#b4894f",
+        "color_scheme": "",
+        "padding_top": 108,
+        "padding_bottom": 72,
+        "product_2": "polo-femme-la-temeraire",
+        "cta_label_2": "Polo femme"
       }
     },
     "slideshow_hf3iVq": {
@@ -2329,24 +2349,6 @@
         "condition_value": "",
         "condition_liquid": "",
         "condition_invert": false
-      }
-    },
-    "rdc_lancement_polo": {
-      "type": "rdc_lancement",
-      "settings": {
-        "product": "runes-de-chene-polo",
-        "photo_bg": "#e9dfd0",
-        "overline": "Nouveau de fin d'année",
-        "title": "Le polo Runes de Chêne",
-        "text": "Coton bio piqué, la Rune de Chêne sur le cœur. Pour les jours où le t-shirt illustré ne passe pas, mais où l'on veut porter le symbole quand même.",
-        "price_note": "Prix de lancement jusqu'au 1er janvier",
-        "cta_label": "Découvrir le polo",
-        "accent_color": "#b4894f",
-        "color_scheme": "",
-        "padding_top": 72,
-        "padding_bottom": 72,
-        "decor_fetes": true,
-        "decor_color": "#c9b49a"
       }
     }
   },
